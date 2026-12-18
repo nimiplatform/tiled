@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark light;
+  --tld-brand: #5b6ee1;
+  --tld-brand-dark: #4f46e5;
+  --tld-brand-soft: rgba(91, 110, 225, 0.16);
+
+  /* Default dark workstation palette inspired by Tiled Dark Theme */
+  --tld-bg-deep: #151821;
+  --tld-bg-viewport: #11131a;
+  --tld-surface: #1e222e;
+  --tld-surface-subtle: #252a38;
+  --tld-surface-hover: #2f3547;
+  --tld-border: #2e3446;
+  --tld-border-strong: #3f475e;
+  --tld-text: #e9ecf5;
+  --tld-text-muted: #a6afc6;
+  --tld-text-soft: #78829c;
+  --tld-input-bg: #161923;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --tld-bg-deep: #eef1f7;
+    --tld-bg-viewport: #dfe4ef;
+    --tld-surface: #ffffff;
+    --tld-surface-subtle: #f4f6fb;
+    --tld-surface-hover: #e8ecf6;
+    --tld-border: #d9dfec;
+    --tld-border-strong: #bfc7dc;
+    --tld-text: #141926;
+    --tld-text-muted: #4b556b;
+    --tld-text-soft: #6c7791;
+    --tld-input-bg: #ffffff;
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --tld-bg-deep: #eef1f7;
+  --tld-bg-viewport: #dfe4ef;
+  --tld-surface: #ffffff;
+  --tld-surface-subtle: #f4f6fb;
+  --tld-surface-hover: #e8ecf6;
+  --tld-border: #d9dfec;
+  --tld-border-strong: #bfc7dc;
+  --tld-text: #141926;
+  --tld-text-muted: #4b556b;
+  --tld-text-soft: #6c7791;
+  --tld-input-bg: #ffffff;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--tld-bg-deep);
+  color: var(--tld-text);
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.tld-pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.tld-viewport-grid {
+  background-color: var(--tld-bg-viewport);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(120, 130, 156, 0.22) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.tld-input {
+  border-radius: 0.5rem;
+  border: 1px solid var(--tld-border-strong);
+  background-color: var(--tld-input-bg);
+  color: var(--tld-text);
+  outline: none;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.tld-input:focus {
+  border-color: var(--tld-brand);
+  box-shadow: 0 0 0 2px rgba(91, 110, 225, 0.25);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--tld-border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--tld-brand);
+}

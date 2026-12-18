@@ -1,0 +1,78 @@
+schema_version: 2
+manifest_role: submitted-input
+profile: standalone
+app_id: io.github.nimiplatform.tiled
+public_slug: tiled
+carriers:
+  - managed-web
+  - web
+routing_mode: spa
+surface_tone: auto
+access_mode: guest-preview
+locales:
+  en:
+    display_name: Tiled
+    summary: Local-first 2D tilemap and RPG level editor with multi-layer canvas, Overworld and Dungeon tilesets, Stamp/Rect/Fill/Object tools, 30-step Undo/Redo, .tmj JSON and .tmx XML export/import, PNG minimaps, and on-demand AI Level Architect.
+  zh:
+    display_name: Tiled 2D 瓦片地图编辑器
+    summary: 本地优先的 2D 瓦片与 RPG 关卡地图编辑器，内置野外与地牢像素图块集、多图层画布、图章/填充/实体标记工具、30 步撤销重做、.tmj/.tmx 导出导入、PNG 缩略图及按需 AI 关卡设计师。
+app_access:
+  - runtime.consume
+  - integration.provide
+ai_slots:
+  - slot_id: level_architect
+    capability_contract: text.generate
+    label: AI Level & Map Architect
+    description: Designs playable multi-layer 2D RPG levels and tilemaps from natural-language briefs as structured semantic terrain and object layouts on demand.
+    required: true
+remote_access:
+  mode: direct
+storage_policy:
+  kind: nimi-mediated-default
+build:
+  output_dir: dist/renderer
+  build_command: pnpm run build
+  test_command: pnpm run test:app
+  targets:
+    desktop-universal:
+      payload_path: dist/renderer
+      runtime_entry: payload/index.html
+      build_command: pnpm run build
+    web:
+      payload_path: dist-web
+      runtime_entry: payload/index.html
+      build_command: pnpm run build:web
+local_development:
+  electron:
+    renderer_origin: http://127.0.0.1:4512
+  web:
+    command: pnpm run dev:web
+    local_port: 4512
+safety_profile:
+  intended_audience: general
+  content_descriptors: []
+  ai:
+    direct_interaction: true
+    interaction_notice: present
+    risk_features: []
+    subject_notice: not-applicable
+    outputs:
+      - modality: text
+        exposure: exportable
+        publication_control: not-applicable
+        in_product_notice: present
+        export_visible_marking: absent
+        machine_readable_marking: absent
+  data_practices:
+    publisher_direct_external_network: false
+    telemetry: []
+    third_party_account: none
+    user_content_sharing: none
+    commercial_features: []
+    sensitive_data_categories: []
+  high_impact_decision_uses: []
+metadata:
+  icon: assets/icon.png
+  author: Thorbjørn Lindeijer & Tiled contributors (mapeditor/tiled); Nimi adaptation contributors
+  homepage_url: https://github.com/nimiplatform/tiled
+  support_url: https://github.com/nimiplatform/tiled/issues
