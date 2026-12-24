@@ -27,4 +27,4 @@ Design multi-layer 2D RPG levels, paint crisp pixel-art terrain, place entity sp
 
 - This local-first web adaptation focuses on orthogonal tilemaps (`16×16` built-in procedural tilesets) with standard `.tmj` JSON and `.tmx` XML import/export. Desktop-only Tiled C++/Qt features such as hexagonal/isometric projections, external `.tsx` sprite sheet files, Automapping rules, and terrain Wang sets are not bundled in the web carrier.
 - AI-generated level layouts are drafted by your selected Nimi model and compiled onto tile layers—review pathing, collision tiles, and object placements before shipping in your game engine.
-- Adapted under the GNU General Public License v2.0 (GPL-2.0) from [Tiled](https://github.com/mapeditor/tiled) by Thorbjørn Lindeijer and the Tiled contributors. Report Nimi adaptation issues at [nimiplatform/tiled](https://github.com/nimiplatform/tiled/issues).
+- Adapted under the GNU General Public License v2.0 (GPL-2.0) from [Tiled](https://github.com/mapeditor/tiled) by Thorbjørn Lindeijer and the Tiled contributors. Report Nimi adaptation issues on the [Nimi issue tracker](https://github.com/nimiplatform/nimi/issues).
